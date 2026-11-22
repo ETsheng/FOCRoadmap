@@ -278,7 +278,10 @@ void TIM2_IRQHandler(void)
 	}
     
 	// VBUS ADC
-    HAL_ADC_Start_IT(&hadc1);
+    if(unADC.F_ADCReady)
+    {
+        HAL_ADC_Start_IT(&hadc1);
+    }
 	
   /* USER CODE END TIM2_IRQn 1 */
 }

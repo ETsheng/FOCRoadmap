@@ -176,9 +176,40 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc)
 	}
 }
 /**********************************************************/
-void ADC_OffsetSub(void)
+u8 ADC_OffsetSub(void)
+{    
+    if((ADC1->SR & ADC_SR_JEOC) == 0)
+    {
+        return 0;
+    }
+    if(unADC.u16_OffsetCnt < 256)
+    {
+        unADC.u16_OffsetCnt++;
+        unADC.u32_SumADOffset_U += ADC1->JDR1;
+        unADC.u32_SumADOffset_V += ADC1->JDR2;
+        unADC.u32_SumADOffset_W += ADC1->JDR3;
+    }
+    
+    if(unADC.u16_OffsetCnt >= 256)
+    {
+        unADC.u16_ADOffset_U = (u16)(unADC.u32_SumADOffset_U >> 8);
+        unADC.u16_ADOffset_V = (u16)(unADC.u32_SumADOffset_V >> 8);
+        unADC.u16_ADOffset_W = (u16)(unADC.u32_SumADOffset_W >> 8);
+        return 1;
+    }
+    
+    return 0;
+}
+/**********************************************************/
+void ADC_OffsetReset(void)
 {
-	
+    unADC.u16_ADOffset_U = 0;
+    unADC.u16_ADOffset_V = 0;
+    unADC.u16_ADOffset_W = 0;
+    unADC.u32_SumADOffset_U = 0;
+    unADC.u32_SumADOffset_V = 0;
+    unADC.u32_SumADOffset_W = 0;
+    unADC.u16_OffsetCnt = 0;
 }
 /* USER CODE END 1 */
 

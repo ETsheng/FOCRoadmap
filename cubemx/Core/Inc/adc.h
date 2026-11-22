@@ -31,11 +31,16 @@ extern "C" {
 /* USER CODE BEGIN Includes */
 typedef struct
 {    
+    u8      F_ADCReady;
     u16     u16_VBusAD;
 	
 	u16		u16_ADOffset_U;
 	u16		u16_ADOffset_V;
 	u16		u16_ADOffset_W;
+    u16     u16_OffsetCnt;
+    u32     u32_SumADOffset_U;
+    u32     u32_SumADOffset_V;
+    u32     u32_SumADOffset_W;
 	
     u16     u16_AD_CurrentU;
     u16     u16_AD_CurrentV;
@@ -53,7 +58,8 @@ void MX_ADC1_Init(void);
 
 /* USER CODE BEGIN Prototypes */
 extern void ADC_VBUS_Start(void);
-extern void ADC_OffsetSub(void);
+extern u8 ADC_OffsetSub(void);
+extern void ADC_OffsetReset(void);
 /* USER CODE END Prototypes */
 
 #ifdef __cplusplus

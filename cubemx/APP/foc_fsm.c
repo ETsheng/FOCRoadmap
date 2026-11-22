@@ -74,6 +74,8 @@ static void FOC_FSMManger(void)
 /*****************************************************************/
 static void FOCFSM_INIT(void)
 {
+    u8 u8L_OffsetRet = 0;
+    
 	switch(unFOCFSM.u8State)
 	{
 		case C_FOC_INIT_WAIT:
@@ -103,16 +105,23 @@ static void FOCFSM_INIT(void)
 		  
 		  // inject extern trig
 		  HAL_ADCEx_InjectedStart(&hadc1);
+          unADC.F_ADCReady = 1;
 		  
 		  // enable ch4 event, start timer but not output (MOE=0)
 		  TIM_CCxChannelCmd(TIM1,TIM_CHANNEL_4,TIM_CCx_ENABLE);
 		  HAL_TIM_Base_Start(&htim1);
-		  
+          __HAL_TIM_MOE_ENABLE(&htim1);
+          ADC_OffsetReset();
+
 		  unFOCFSM.u8State = C_FOC_INIT_CALIB;
 		break;
 		
 		case C_FOC_INIT_CALIB:
-			ADC_OffsetSub();
+			u8L_OffsetRet = ADC_OffsetSub();
+            if(u8L_OffsetRet)
+            {
+                unFOCFSM.u8State = C_FOC_INIT_VERIF;
+            }
 		break;
 		
 		case C_FOC_INIT_VERIF:
