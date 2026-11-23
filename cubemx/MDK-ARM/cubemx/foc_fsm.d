@@ -1,7 +1,7 @@
 cubemx/foc_fsm.o: ..\APP\foc_fsm.c ..\APP\foc_fsm.h ..\APP\DataTypeDef.h \
   ..\APP\Ramdef.h ..\APP\pid.h ..\APP\MathUtils.h \
-  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdint.h ..\APP\pll.h \
-  ..\Core\Inc\adc.h ..\Core\Inc\main.h \
+  D:\Program\ Files\ (x86)\keil_MDK537\ARM\ARMCLANG\Bin\..\include\stdint.h \
+  ..\APP\pll.h ..\Core\Inc\adc.h ..\Core\Inc\main.h \
   ..\Drivers\STM32F1xx_HAL_Driver\Inc\stm32f1xx_hal.h \
   ..\Core\Inc\stm32f1xx_hal_conf.h \
   ..\Drivers\STM32F1xx_HAL_Driver\Inc\stm32f1xx_hal_rcc.h \
@@ -12,11 +12,11 @@ cubemx/foc_fsm.o: ..\APP\foc_fsm.c ..\APP\foc_fsm.h ..\APP\DataTypeDef.h \
   ..\Drivers\CMSIS\Include\cmsis_version.h \
   ..\Drivers\CMSIS\Include\cmsis_compiler.h \
   ..\Drivers\CMSIS\Include\cmsis_armclang.h \
-  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\arm_compat.h \
-  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\arm_acle.h \
+  D:\Program\ Files\ (x86)\keil_MDK537\ARM\ARMCLANG\Bin\..\include\arm_compat.h \
+  D:\Program\ Files\ (x86)\keil_MDK537\ARM\ARMCLANG\Bin\..\include\arm_acle.h \
   ..\Drivers\CMSIS\Device\ST\STM32F1xx\Include\system_stm32f1xx.h \
   ..\Drivers\STM32F1xx_HAL_Driver\Inc\Legacy\stm32_hal_legacy.h \
-  C:\Keil_v5\ARM\ARMCLANG\Bin\..\include\stddef.h \
+  D:\Program\ Files\ (x86)\keil_MDK537\ARM\ARMCLANG\Bin\..\include\stddef.h \
   ..\Drivers\STM32F1xx_HAL_Driver\Inc\stm32f1xx_hal_rcc_ex.h \
   ..\Drivers\STM32F1xx_HAL_Driver\Inc\stm32f1xx_hal_gpio.h \
   ..\Drivers\STM32F1xx_HAL_Driver\Inc\stm32f1xx_hal_gpio_ex.h \

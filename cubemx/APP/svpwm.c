@@ -2,6 +2,7 @@
 #include    "Ramdef.h"
 #include    "MathUtils.h"
 #include    "svpwm.h"
+#include    "gpio.h"
 /***********************************************************/
 void svpwm_get_duty(SVPWM_Data *svpwm_data)
 {
@@ -132,5 +133,15 @@ void svpwm_get_duty(SVPWM_Data *svpwm_data)
         break;
     }
 }
-
-
+/***********************************************************/
+void SD_Ctrl(u8 state)
+{
+    if(state)
+    {
+        HAL_GPIO_WritePin(SD_GPIO_Port, SD_Pin, GPIO_PIN_SET);
+    }
+    else
+    {
+        HAL_GPIO_WritePin(SD_GPIO_Port, SD_Pin, GPIO_PIN_RESET);
+    }
+}
