@@ -9,6 +9,8 @@ FOCFSMData unFOCFSM;
 static void FOC_FSMManger(void);
 static void FOCFSM_TimeExtend(void);
 static void FOCFSM_INIT(void);
+static void FOCFSM_IDLE(void);
+static void FOCFSM_PreCharge(void);
 /*****************************************************************/
 void FOCFSM(void)
 {
@@ -25,6 +27,7 @@ static void FOCFSM_TimeExtend(void)
 		LF_FSM1msCache = unTimerData.F_TimeBase1ms;
 		
 		FUN_Dec(unFOCFSM.u16WaitTime_1ms);
+		FUN_Dec(unFOCFSM.u16PreChargeTime_1ms);
 	}
 }
 /*****************************************************************/
@@ -39,11 +42,11 @@ static void FOC_FSMManger(void)
 		break;
 		
 		case C_FOC_IDLE:
-			
+			FOCFSM_IDLE();
 		break;
 		
 		case C_FOC_PRECHARGE:
-			
+			FOCFSM_PreCharge();
 		break;
 		
 		case C_FOC_ALIGN:
@@ -125,7 +128,37 @@ static void FOCFSM_INIT(void)
 		break;
 		
 		case C_FOC_INIT_VERIF:
+			if(((unADC.u16_ADOffset_U >= 2000) && (unADC.u16_ADOffset_U <= 2500)) &&\
+				((unADC.u16_ADOffset_V >= 2000) && (unADC.u16_ADOffset_V <= 2500)) &&\
+			((unADC.u16_ADOffset_W >= 2000) && (unADC.u16_ADOffset_W <= 2500)))
+			{
+				unFOCFSM.u8State = C_FOC_IDLE_WaitCmd;
+			}
+			else
+			{
+				unFOCFSM.u8State = C_FOC_INIT_ERROR;
+			}
+		break;
+		
+		case C_FOC_INIT_ERROR:
 			
+		break;
+			
+		default:
+			
+		break;
+	}
+}
+/*****************************************************************/
+static void FOCFSM_IDLE(void)
+{
+	switch(unFOCFSM.u8State)
+	{
+		case C_FOC_IDLE_WaitCmd:
+			if((unMotorCMD.u8Forward != C_MotorStop) && (unMotorCMD.u16SpeedRPM != 0))
+			{
+				unFOCFSM.u8State = C_FOC_PRECHARGE_Init;
+			}
 		break;
 		
 		default:
@@ -134,7 +167,38 @@ static void FOCFSM_INIT(void)
 	}
 }
 /*****************************************************************/
-/*****************************************************************/
+static void FOCFSM_PreCharge(void)
+{
+	switch(unFOCFSM.u8State)
+	{
+		case C_FOC_PRECHARGE_Init:
+			unFOCFSM.u16PreChargeTime_1ms = 100;
+			unFOCFSM.u8State = C_FOC_PRECHARGE_Process;
+			
+			__HAL_TIM_SET_COMPARE(&htim1,TIM_CHANNEL_1,0);
+			__HAL_TIM_SET_COMPARE(&htim1,TIM_CHANNEL_2,0);
+			__HAL_TIM_SET_COMPARE(&htim1,TIM_CHANNEL_3,0);
+		
+			HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1);
+			HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_2);
+			HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_3);
+			HAL_TIMEx_PWMN_Start(&htim1, TIM_CHANNEL_1);
+			HAL_TIMEx_PWMN_Start(&htim1, TIM_CHANNEL_2);
+			HAL_TIMEx_PWMN_Start(&htim1, TIM_CHANNEL_3);
+		break;
+		
+		case C_FOC_PRECHARGE_Process:
+			if(unFOCFSM.u16PreChargeTime_1ms == 0)
+			{
+				unFOCFSM.u8State = C_FOC_ALIGN_Init;
+			}
+		break;
+		
+		default:
+			
+		break;
+	}
+}
 /*****************************************************************/
 /*****************************************************************/
 /*****************************************************************/

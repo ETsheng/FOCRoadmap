@@ -52,6 +52,7 @@
 Timer_Data  unTimerData;
 DebugData   unDebug;
 PID_Handle  PID_Debug;
+MotorCMD	unMotorCMD;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/

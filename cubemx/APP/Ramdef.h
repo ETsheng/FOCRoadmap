@@ -52,11 +52,19 @@ typedef struct
     
 }DebugData;
 /***********************************************************/
-
+#define		C_MotorStop		0
+#define		C_MotorCW		1
+#define		C_MotorCCW		2
+typedef struct
+{
+	u8		u8Forward;
+	u16		u16SpeedRPM;
+}MotorCMD;
 /***********************************************************/
 extern DebugData   unDebug;
 extern Timer_Data  unTimerData;
 extern PLL_Handle  unPLL;
+extern MotorCMD	unMotorCMD;
 /***********************************************************/
 
 
