@@ -4,6 +4,22 @@
 /*****************************************************************/
 #include	"MathUtils.h"
 /*****************************************************************/
+// HARDWARE
+#define		C_ADC_REF					(3.3f)		//VDDA
+#define		C_ADC_FULL					(4096.0f)	//12bits
+#define		C_SHUNT_R					(0.10f)		//采样电阻
+#define		C_OPAMP_GAIN				(4.9092f)	// 运放增益
+#define		C_VDIV_R1					(20000.0f)	// 母线上电阻
+#define		C_VDIV_R2					(1000.0f)	// 母线下电阻
+/*****************************************************************/
+// PU
+#define		C_I_BASE					(3.0f)
+#define		C_V_BASE					(12.0f)
+#define		C_Z_BASE					(C_V_BASE/C_I_BASE)
+//PU formula
+#define		C_Q_CurrentADC2PU			Float2Q(((C_ADC_REF/C_ADC_FULL) / (C_OPAMP_GAIN*C_SHUNT_R))/C_I_BASE)
+#define		C_Q_VBUS2PU					Float2Q((((C_ADC_REF/C_ADC_FULL) * (C_VDIV_R1+C_VDIV_R2)/C_VDIV_R2))/C_V_BASE)
+/*****************************************************************/
 // SYSTEM
 #define		C_FOC_Freq					(10000.0f)
 #define		C_FOC_Ts					((1.0f)/C_FOC_Freq)

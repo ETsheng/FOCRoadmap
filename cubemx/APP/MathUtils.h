@@ -23,7 +23,8 @@ typedef     s64     q64_t;
 #define		C_2PI				(2*C_PI)
 #define		C_Q_PI				Float2Q(3.1415926f)
 #define		C_Q_2PI				Float2Q(6.2831853f)
-#define     SQRT3               Float2Q(1.7320508076f)
+#define     C_SQRT3           	(1.7320508076f)
+#define		C_Q_SQRT3			Float2Q(C_SQRT3)
 #define     ONE_OVER_SQRT3      Float2Q(0.5773502692f)
 #define     TWO_OVER_THREE      Float2Q(0.6666666667f)
 /***********************************************************/

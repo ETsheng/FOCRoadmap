@@ -13,6 +13,7 @@
 "cubemx\pll.o"
 "cubemx\smo.o"
 "cubemx\foc_fsm.o"
+"cubemx\foc_isr.o"
 "cubemx\stm32f1xx_hal_gpio_ex.o"
 "cubemx\stm32f1xx_hal_adc.o"
 "cubemx\stm32f1xx_hal_adc_ex.o"

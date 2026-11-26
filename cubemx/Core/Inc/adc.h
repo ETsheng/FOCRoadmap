@@ -45,6 +45,12 @@ typedef struct
     u16     u16_AD_CurrentU;
     u16     u16_AD_CurrentV;
     u16     u16_AD_CurrentW;
+	
+	q_t		Q_CurrentU;
+	q_t		Q_CurrentV;
+	q_t		Q_CurrentW;
+	
+	u16		u16OldCurrentCnt;
 }ADCData;
 /* USER CODE END Includes */
 
